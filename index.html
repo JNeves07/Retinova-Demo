@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retinova · Triagem de retina no ponto de cuidado</title>
+<meta name="description" content="Demonstração de interface do Retinova: captura guiada, checagem de qualidade, classificação offline e decisão conformal que sabe dizer não sei.">
+<meta name="theme-color" content="#12142B">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2312142B'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%234054F0' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%238B9BFF' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='2.6' fill='%23E8EBFD'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navegação do Retinova">
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="8.5" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/><circle cx="32" cy="32" r="2.8" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">Retinova<small>Triagem no ponto de cuidado</small></span>
+    </div>
+
+    <nav class="side-nav" aria-label="Seções">
+      <button type="button" class="side-link" data-view="dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4Zm0 7h6v-4H4Zm10 0h6v-9h-6Zm0-15v4h6V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Visão geral</span>
+      </button>
+      <button type="button" class="side-link" data-view="nova">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Nova triagem</span>
+      </button>
+      <button type="button" class="side-link" data-view="historico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Histórico</span>
+      </button>
+      <button type="button" class="side-link" data-view="especialista">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.7 7.5 9 4.4-1.3 7.5-4.6 7.5-9V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Especialista</span>
+        <span class="nav-count" id="nav-queue-count" hidden>0</span>
+      </button>
+      <button type="button" class="side-link" data-view="ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="connection-card" id="connection-card">
+        <span class="conn-dot" id="conn-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="conn-label">Offline por padrão</strong>
+          <small id="conn-detail">Os casos ficam salvos no aparelho.</small>
+        </div>
+        <button type="button" class="conn-toggle" id="conn-toggle" aria-label="Alternar conexão" title="Alternar conexão">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="sidebar-note">Protótipo de interface. Não é dispositivo médico e não faz diagnóstico.</p>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="mobile-brand">
+          <span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="8.5" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/><circle cx="32" cy="32" r="2.8" fill="currentColor"/></svg></span>
+          Retinova
+        </span>
+        <div class="page-title">
+          <span class="crumb" id="topbar-crumb">Visão geral</span>
+          <strong id="topbar-title">Sua operação de triagem, em um só lugar</strong>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="conn-chip" id="topbar-conn" aria-pressed="false" title="Alternar conexão simulada">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="topbar-conn-label">Offline</span>
+        </button>
+        <span class="demo-badge"><span class="pulse"></span>Demonstração</span>
+        <span class="operator-chip" title="Sessão local, sem dados reais">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.4 3.4-5.4 7-5.4s6.4 2 7 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Operador local
+        </span>
+      </div>
+    </header>
+
+    <main class="content" id="conteudo">
+      <!-- VISÃO GERAL -->
+      <section class="view" id="view-dashboard" aria-labelledby="dash-title">
+        <div class="dash-hero">
+          <div class="dash-hero-copy">
+            <p class="eyebrow">Triagem de retinopatia diabética</p>
+            <h1 id="dash-title">A retina na lente. A decisão no aparelho.</h1>
+            <p>Capture com o celular e a lente de baixo custo, confira a qualidade antes de classificar e receba uma conduta. Quando a evidência não basta, o Retinova responde <b>não sei</b> e envia o caso para revisão.</p>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn btn-white" data-go="nova">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+                Nova triagem
+              </button>
+              <button type="button" class="btn btn-hero-ghost" data-go="historico">Ver histórico</button>
+            </div>
+            <ul class="hero-chips">
+              <li>Funciona sem internet</li>
+              <li>Sem nuvem por padrão</li>
+              <li>Incerteza explícita</li>
+            </ul>
+          </div>
+          <div class="dash-hero-visual" aria-hidden="true">
+            <div class="retina-orbit">
+              <div class="orbit-grid"></div>
+              <div class="retina-frame" id="hero-retina"></div>
+              <span class="orbit-tag tag-a">OD</span>
+              <span class="orbit-tag tag-b">qualidade 0,93</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="stat-grid"></div>
+
+        <div class="dash-columns">
+          <section class="panel" aria-labelledby="recent-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="recent-title">Triagens recentes</h2>
+                <p>Registros desta sessão de demonstração.</p>
+              </div>
+              <button type="button" class="btn btn-quiet btn-sm" data-go="historico">Ver todas</button>
+            </div>
+            <div class="case-list" id="recent-list"></div>
+          </section>
+
+          <div class="dash-side">
+            <section class="panel queue-panel" aria-labelledby="queue-title">
+              <div class="panel-head compact">
+                <div>
+                  <h2 id="queue-title">Fila de envio</h2>
+                  <p id="queue-caption">Casos salvos no aparelho.</p>
+                </div>
+                <span class="queue-count" id="queue-count">0</span>
+              </div>
+              <div class="mini-case-list" id="queue-list"></div>
+              <button type="button" class="btn btn-primary btn-block btn-sm" id="sync-btn">Sincronizar agora</button>
+              <p class="panel-note" id="sync-note">A sincronização é simulada e não envia dados reais.</p>
+            </section>
+
+            <section class="panel method-panel" aria-labelledby="method-title">
+              <h2 id="method-title">Como a decisão funciona</h2>
+              <ol class="mini-method">
+                <li><span>01</span><div><b>Qualidade primeiro</b><small>Foto ruim não vira resultado. Ela volta para a captura.</small></div></li>
+                <li><span>02</span><div><b>Modelo local</b><small>A classificação roda no aparelho, sem enviar a imagem.</small></div></li>
+                <li><span>03</span><div><b>Conjunto conformal</b><small>Se mais de uma classe cabe na evidência, a resposta é não sei.</small></div></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOVA TRIAGEM -->
+      <section class="view" id="view-nova" aria-labelledby="nova-title" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Nova triagem</p>
+            <h1 id="nova-title">Da captura à conduta, sem atalhos.</h1>
+          </div>
+          <button type="button" class="btn btn-quiet btn-sm" data-go="dashboard">Voltar à visão geral</button>
+        </div>
+
+        <ol class="stepper" id="stepper" aria-label="Etapas da triagem">
+          <li data-step="1" class="active"><span>1</span><div><b>Consentimento</b><small>Operador confirma</small></div></li>
+          <li data-step="2"><span>2</span><div><b>Captura</b><small>Qualidade e olho</small></div></li>
+          <li data-step="3"><span>3</span><div><b>Análise</b><small>Modelo local</small></div></li>
+          <li data-step="4"><span>4</span><div><b>Resultado</b><small>Conduta e registro</small></div></li>
+        </ol>
+
+        <div class="wizard-card">
+          <!-- ETAPA 1 -->
+          <div class="wizard-step" data-panel="1">
+            <div class="consent-grid">
+              <div>
+                <h2>Antes de capturar</h2>
+                <p class="lead-sm">O Retinova é uma ferramenta de apoio à triagem. Ele não confirma diagnóstico, não substitui o oftalmologista e não funciona como dispositivo médico.</p>
+                <ul class="check-list">
+                  <li>O operador explicou o objetivo e obteve consentimento da pessoa atendida.</li>
+                  <li>A imagem é analisada no aparelho e apagada depois do uso.</li>
+                  <li>O resultado pode ser Ok, Acompanhar, Encaminhar urgente ou Não sei.</li>
+                  <li>Casos incertos vão para revisão de um oftalmologista parceiro.</li>
+                </ul>
+              </div>
+              <aside class="consent-aside">
+                <div class="consent-seal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.7 7.5 9 4.4-1.3 7.5-4.6 7.5-9V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3>Consentimento do operador</h3>
+                <label class="check-row">
+                  <input type="checkbox" id="consent-check">
+                  <span class="box" aria-hidden="true"></span>
+                  <span>Confirmo que li as condições e que esta triagem é apoio, não diagnóstico.</span>
+                </label>
+                <button type="button" class="btn btn-primary btn-block" id="consent-next" disabled>Continuar para captura</button>
+                <p class="panel-note">Nenhum dado pessoal é solicitado nesta demonstração.</p>
+              </aside>
+            </div>
+          </div>
+
+          <!-- ETAPA 2 -->
+          <div class="wizard-step" data-panel="2" hidden>
+            <div class="capture-grid">
+              <div class="capture-preview">
+                <div class="preview-frame" id="preview-frame">
+                  <div class="scan-line" id="scan-line" hidden></div>
+                </div>
+                <div class="preview-foot">
+                  <span class="mono" id="preview-eye">OD · olho direito</span>
+                  <span class="mono" id="preview-quality">qualidade —</span>
+                </div>
+              </div>
+              <div class="capture-controls">
+                <div class="field-block">
+                  <span class="field-label">Olho</span>
+                  <div class="segmented" role="group" aria-label="Olho capturado">
+                    <button type="button" class="seg active" data-eye="OD" aria-pressed="true">OD · direito</button>
+                    <button type="button" class="seg" data-eye="OE" aria-pressed="false">OE · esquerdo</button>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">Amostra simulada</span>
+                  <div class="sample-grid" id="sample-grid" role="list"></div>
+                </div>
+
+                <div class="lens-row" id="lens-row">
+                  <span class="lens-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 8h16l-1.2 11H5.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                  </span>
+                  <div><b>Lente calibrada</b><small id="lens-detail">Distância de trabalho e campo medidos.</small></div>
+                  <button type="button" class="btn btn-quiet btn-sm" data-go="ajustes">Ajustar</button>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-block" id="capture-btn">Capturar amostra</button>
+                <p class="panel-note">A captura é simulada. Nenhuma câmera ou imagem real é usada.</p>
+              </div>
+            </div>
+
+            <div class="quality-report" id="quality-report" hidden></div>
+          </div>
+
+          <!-- ETAPA 3 -->
+          <div class="wizard-step" data-panel="3" hidden>
+            <div class="analysis-box">
+              <div class="analysis-ring" aria-hidden="true"><span></span></div>
+              <h2>Analisando no aparelho</h2>
+              <p class="lead-sm">A imagem não sai do dispositivo. Cada etapa é determinística nesta demonstração.</p>
+              <ol class="analysis-steps" id="analysis-steps">
+                <li data-analysis="hash"><span class="tick"></span><div><b>Hash da imagem</b><small>Identificador local para auditoria</small></div></li>
+                <li data-analysis="quality"><span class="tick"></span><div><b>Portão de qualidade</b><small>Brilho, contraste, nitidez e reflexos</small></div></li>
+                <li data-analysis="model"><span class="tick"></span><div><b>Classificação local</b><small>Três classes de risco</small></div></li>
+                <li data-analysis="conformal"><span class="tick"></span><div><b>Conjunto conformal</b><small>Decide ou responde não sei</small></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- ETAPA 4 -->
+          <div class="wizard-step" data-panel="4" hidden>
+            <div id="result-root"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="view" id="view-historico" aria-labelledby="hist-title" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Histórico</p>
+            <h1 id="hist-title">Cada triagem com o contexto inteiro.</h1>
+          </div>
+          <div class="view-actions">
+            <button type="button" class="btn btn-quiet btn-sm" id="export-btn">Exportar CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" data-go="nova">Nova triagem</button>
+          </div>
+        </div>
+        <div class="filter-row" id="filter-row" role="group" aria-label="Filtrar por resultado">
+          <button type="button" class="filter-chip active" data-filter="all">Todas</button>
+          <button type="button" class="filter-chip" data-filter="ok">Ok</button>
+          <button type="button" class="filter-chip" data-filter="acompanhar">Acompanhar</button>
+          <button type="button" class="filter-chip" data-filter="urgente">Urgente</button>
+          <button type="button" class="filter-chip" data-filter="uncertain">Não sei</button>
+        </div>
+        <div class="panel">
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </section>
+
+      <!-- ESPECIALISTA -->
+      <section class="view" id="view-especialista" aria-labelledby="esp-title" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Revisão com especialista</p>
+            <h1 id="esp-title">O que a IA não decidiu não fica sem resposta.</h1>
+          </div>
+          <span class="info-pill" id="esp-count">0 casos</span>
+        </div>
+        <div class="especialista-intro">
+          <div>
+            <h2>Fila de casos incertos</h2>
+            <p>Quando o conjunto conformal não aponta uma única classe, o caso é separado para revisão. O envio abaixo é simulado.</p>
+          </div>
+          <div class="esp-stats" id="esp-stats"></div>
+        </div>
+        <div class="specialist-list" id="specialist-list"></div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="view" id="view-ajustes" aria-labelledby="aj-title" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Ajustes</p>
+            <h1 id="aj-title">Configuração do posto de triagem.</h1>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <section class="panel">
+            <h2>Operação</h2>
+            <label class="switch-row">
+              <span><b>Lente calibrada</b><small>Distância de trabalho e campo de visão medidos.</small></span>
+              <input type="checkbox" id="set-lens" role="switch">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="switch-row">
+              <span><b>Portão de qualidade</b><small>Recusar foto ruim antes de classificar.</small></span>
+              <input type="checkbox" id="set-gate" role="switch">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="switch-row">
+              <span><b>Modo offline</b><small>Manter os casos no aparelho até a rede voltar.</small></span>
+              <input type="checkbox" id="set-offline" role="switch">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </section>
+
+          <section class="panel">
+            <h2>Calibração conformal</h2>
+            <p class="panel-note">Limiares por classe usados nesta demonstração. No produto real, eles vêm da calibração do modelo treinado.</p>
+            <div class="qhat-list" id="qhat-list"></div>
+            <div class="callout">
+              <b>Como ler</b>
+              <p>A classe entra no conjunto quando a probabilidade passa de <span class="mono">1 − qhat</span>. Só há decisão quando exatamente uma classe entra. Qualquer outro caso vira Não sei.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Sobre este demo</h2>
+            <p>Esta página reproduz o fluxo do app Flutter em HTML, CSS e JavaScript. O modelo incluído no protótipo real ainda não foi treinado e sempre responde Não sei. Aqui, as probabilidades são fixas por amostra para demonstrar a interface e a regra conformal.</p>
+            <ul class="plain">
+              <li>Sem câmera, sem imagem real e sem dados de paciente.</li>
+              <li>Sem validação clínica e sem registro na Anvisa.</li>
+              <li>Decisão conformal idêntica à do app e do módulo Python.</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-demo">Restaurar dados de demonstração</button>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-foot">
+      <p>Retinova · protótipo de interface para triagem de retinopatia diabética. Apoio à triagem, não diagnóstico.</p>
+      <a href="https://github.com/JNeves07/Retinova-Demo">Código da demo</a>
+    </footer>
+  </div>
+</div>
+
+<nav class="bottom-nav" aria-label="Navegação rápida">
+  <button type="button" data-view="dashboard" class="active" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4Zm0 7h6v-4H4Zm10 0h6v-9h-6Zm0-15v4h6V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Início</span>
+  </button>
+  <button type="button" data-view="nova">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+    <span>Triagem</span>
+  </button>
+  <button type="button" data-view="historico">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>Histórico</span>
+  </button>
+  <button type="button" data-view="especialista">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.7 7.5 9 4.4-1.3 7.5-4.6 7.5-9V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Especialista</span>
+  </button>
+  <button type="button" data-view="ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retinova — Triagem de Retinopatia Diabética</title>
+  <link rel="stylesheet" href="assets/css/retinova-design.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">
+        <div class="brand__mark">R</div>
+        <div class="brand__text">
+          <div class="brand__name">Retinova</div>
+          <div class="brand__sub">TRIAGEM DE RETINOPATIA</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#">Dashboard</a>
+        <a href="#">Nova triagem</a>
+        <a href="#">Histórico</a>
+        <a href="#">Especialista</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Buscar">🔍</button>
+        <a class="conta-btn" href="/conta/">Entrar</a>
+        <button class="icon-btn nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Triagem de Retinopatia Diabética</p>
+        <h1 class="h1">A retina na lente,<br /><em style="font-style:italic;color:var(--primary-strong)">a decisão no aparelho.</em></h1>
+        <p class="hero__lead">
+          Consentimento explícito, captura guiada, checagem de qualidade e decisão conformal
+          que sabe dizer não sei. Protótipo de interface — não é dispositivo médico.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--lg" href="/nova-triagem/">Nova triagem</a>
+          <a class="btn btn--lg btn--ghost" href="/historico/">Ver histórico</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <strong>6</strong>
+            <span>amostras simuladas</span>
+          </div>
+          <div class="hero__stat">
+            <strong>12</strong>
+            <span>testes do núcleo</span>
+          </div>
+          <div class="hero__stat">
+            <strong>Offline</strong>
+            <span>PWA por padrão</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="hero__orbit"></div>
+        <div class="hero__glow"></div>
+        <div class="hero__cover hero__cover--left">
+          <img src="https://placehold.co/400x600/057E86/ffffff?text=Captura" alt="">
+        </div>
+        <div class="hero__cover hero__cover--main">
+          <img src="https://placehold.co/800x1200/149EA4/ffffff?text=Retinova" alt="">
+        </div>
+        <div class="hero__cover hero__cover--right">
+          <img src="https://placehold.co/400x566/057E86/ffffff?text=Qualidade" alt="">
+        </div>
+        <div class="hero__cover hero__cover--bottom">
+          <img src="https://placehold.co/158x212/5AE6E7/ffffff?text=Especialista" alt="">
+        </div>
+        <div class="hero__seal">
+          <div>
+            <span>✦</span>
+            RETINOVA<br />TRIAGEM
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>Consentimento explícito</span><i>◆</i>
+        <span>Captura guiada</span><i>◆</i>
+        <span>Checagem de qualidade</span><i>◆</i>
+        <span>Decisão conformal</span><i>◆</i>
+        <span>Não sei quando incerto</span><i>◆</i>
+        <span>Fila do especialista</span><i>◆</i>
+        <span>Histórico local</span><i>◆</i>
+      </div>
+      <div class="marquee__group">
+        <span>Consentimento explícito</span><i>◆</i>
+        <span>Captura guiada</span><i>◆</i>
+        <span>Checagem de qualidade</span><i>◆</i>
+        <span>Decisão conformal</span><i>◆</i>
+        <span>Não sei quando incerto</span><i>◆</i>
+        <span>Fila do especialista</span><i>◆</i>
+        <span>Histórico local</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature: Decisão Conformal -->
+  <section class="section feature">
+    <div class="container feature__grid">
+      <div class="feature__media">
+        <img src="https://placehold.co/380x500/057E86/ffffff?text=Decisao+Conformal" alt="" width="380" height="500">
+      </div>
+      <div class="feature__body">
+        <p class="eyebrow">Decisão Conformal</p>
+        <h2 class="h2">Só decide quando há<br /><em style="font-style:italic;color:var(--primary-strong)">confiança.</em></h2>
+        <p class="lead">
+          A regra conformal aplica pₖ ≥ 1 − q̂ₖ por classe. Quando nenhuma classe
+          alcança confiança, o sistema responde não sei e encaminha para o especialista.
+          Zero diagnóstico automático.
+        </p>
+        <div class="feature__meta">
+          <div>
+            <dt>Resultado</dt>
+            <dd>Único, conjunto ou não sei</dd>
+          </div>
+          <div>
+            <dt>Qualidade</dt>
+            <dd>Portão de checagem de imagem</dd>
+          </div>
+          <div>
+            <td>Disclaimer</td>
+            <dd>Não é dispositivo médico</dd>
+          </div>
+        </div>
+        <div class="feature__buy">
+          <div class="price-line">
+            <small>Protótipo de interface</small>
+            <strong>Demo online</strong>
+          </div>
+          <a class="btn" href="/nova-triagem/">Experimentar triagem</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decision cards -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Fluxo de Triagem</p>
+          <h2 class="h2">Quatro estágios,<br /><em style="font-style:italic;color:var(--primary-strong)">um desfecho.</em></h2>
+          <p>Do consentimento à fila do especialista, com rastreamento total e disclaimer clínico.</p>
+        </div>
+        <a class="link-arrow" href="/fluxo/">Ver fluxo completo</a>
+      </div>
+      <div class="decision-grid">
+        <article class="decision-card">
+          <div class="decision-card__number">1</div>
+          <div class="decision-card__title">Consentimento</div>
+          <div class="decision-card__desc">
+            Consentimento explícito do operador antes de qualquer captura. Texto simples e versão rastreada.
+          </div>
+        </article>
+        <article class="decision-card">
+          <div class="decision-card__number">2</div>
+          <div class="decision-card__title">Captura + Qualidade</div>
+          <div class="decision-card__desc">
+            Captura guiada da retina com checagem de lente, foco, exposição e portão de qualidade.
+          </div>
+        </article>
+        <article class="decision-card">
+          <div class="decision-card__number">3</div>
+          <div class="decision-card__title">Decisão Conformal</div>
+          <div class="decision-card__desc">
+            Regra pₖ ≥ 1 − q̂ₖ. Decide só quando há confiança; caso contrário, não sei.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section section--tight">
+    <div class="container newsletter">
+      <div class="newsletter__grid">
+        <div>
+          <p class="eyebrow">Fique por dentro</p>
+          <h2>Novidades, atualizações e estudos.</h2>
+          <p>Receba avisos sobre novas versões do protótipo, estudos de caso e alertas de qualidade.</p>
+        </div>
+        <form class="newsletter__form" data-newsletter action="#">
+          <div class="field">
+            <label for="news-email">Seu e-mail</label>
+            <input id="news-email" name="email" type="email" placeholder="seu@clinica.edu.br" required autocomplete="email">
+          </div>
+          <button class="btn" type="submit">Assinar atualizações</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="footer-wordmark">RETINOVA</div>
+        <p>Protótipo de interface para triagem de retinopatia diabética. Apoio à triagem, não diagnóstico. Não substitui avaliação oftalmológica.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Produto</h3>
+        <a href="#">Nova triagem</a>
+        <a href="#">Histórico</a>
+        <a href="#">Fila do especialista</a>
+        <a href="#">Ajustes</a>
+      </div>
+      <div class="footer-col">
+        <h3>Sobre</h3>
+        <a href="#">Sobre o protótipo</a>
+        <a href="#">Modelo provisório</a>
+        <a href="#">Não é dispositivo médico</a>
+        <a href="#">Contato</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="#">Termos de uso</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Consentimento</a>
+        <a href="#">Aviso legal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom__links">
+        <a href="#">© 2026 Retinova Demo</a>
+        <a href="#">Protótipo de interface</a>
+        <a href="#">Não é dispositivo médico</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cart count demo
+    const countEl = document.querySelector('.cart-count');
+    if (countEl) {
+      countEl.textContent = '0';
+      countEl.classList.add('is-visible');
+    }
+
+    // Add to cart demo
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = btn.dataset.id;
+        countEl.textContent = (parseInt(countEl.textContent) || 0) + 1;
+        countEl.classList.add('is-visible');
+        btn.textContent = 'Adicionado';
+        btn.style.background = 'var(--ok)';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.textContent = 'Adicionar';
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
